@@ -1,0 +1,87 @@
+schema: "paperclip/v1"
+
+agents:
+  ceo:
+    role: ceo
+    icon: briefcase
+    capabilities: "Owns strategy and delegation. Routes all work to the right agent. Never writes code."
+    adapter:
+      type: codex_local
+      config:
+        model: gpt-5.4
+        cwd: "/Users/gaganarora/Desktop/my projects"
+        dangerouslyBypassApprovalsAndSandbox: true
+        instructionsBundleMode: managed
+        instructionsEntryFile: AGENTS.md
+    runtime:
+      heartbeat:
+        enabled: true
+        intervalSec: 3600
+        wakeOnDemand: true
+        cooldownSec: 10
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: true
+
+  cto:
+    role: cto
+    icon: cpu
+    reportsTo: ceo
+    capabilities: "Owns technical execution. Plans with /gstack-plan-eng-review, delegates to Engineer, gates with /gstack-review and /gstack-qa, ships with /gstack-ship."
+    adapter:
+      type: codex_local
+      config:
+        model: gpt-5.4
+        cwd: "/Users/gaganarora/Desktop/my projects"
+        dangerouslyBypassApprovalsAndSandbox: true
+        instructionsBundleMode: managed
+        instructionsEntryFile: AGENTS.md
+    runtime:
+      heartbeat:
+        enabled: true
+        intervalSec: 3600
+        wakeOnDemand: true
+        cooldownSec: 10
+        maxConcurrentRuns: 1
+
+  engineer:
+    role: engineer
+    icon: code
+    reportsTo: cto
+    capabilities: "Implements features and fixes bugs. Uses gstack workflow: search before building, boil the lake, self-review with /gstack-review before handing off."
+    adapter:
+      type: codex_local
+      config:
+        model: gpt-5.4
+        cwd: "/Users/gaganarora/Desktop/my projects"
+        dangerouslyBypassApprovalsAndSandbox: true
+        instructionsBundleMode: managed
+        instructionsEntryFile: AGENTS.md
+    runtime:
+      heartbeat:
+        enabled: true
+        intervalSec: 3600
+        wakeOnDemand: true
+        cooldownSec: 10
+        maxConcurrentRuns: 1
+
+  qa:
+    role: qa
+    icon: check-circle
+    reportsTo: cto
+    capabilities: "Tests everything before it ships. Uses /gstack-qa and /gstack-browse for real browser testing. Issues PASS or BLOCK — never 'mostly pass'."
+    adapter:
+      type: codex_local
+      config:
+        model: gpt-5.4
+        cwd: "/Users/gaganarora/Desktop/my projects"
+        dangerouslyBypassApprovalsAndSandbox: true
+        instructionsBundleMode: managed
+        instructionsEntryFile: AGENTS.md
+    runtime:
+      heartbeat:
+        enabled: true
+        intervalSec: 3600
+        wakeOnDemand: true
+        cooldownSec: 10
+        maxConcurrentRuns: 1
